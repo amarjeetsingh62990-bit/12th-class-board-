@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d27a"/>
+      <stop offset="50%" stop-color="#d4a43b"/>
+      <stop offset="100%" stop-color="#b88424"/>
+    </linearGradient>
+    <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e7"/>
+      <stop offset="100%" stop-color="#eddcb5"/>
+    </linearGradient>
+    <path id="ribbonArc" d="M 135 370 Q 256 430 377 370" fill="none"/>
+  </defs>
+
+  <!-- Deep Navy Background -->
+  <rect width="512" height="512" rx="110" fill="#0b1b3d"/>
+  <circle cx="256" cy="256" r="244" fill="#0b1b3d"/>
+
+  <!-- Outer & Inner Concentric Gold Rings -->
+  <circle cx="256" cy="256" r="228" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
+  <circle cx="256" cy="256" r="215" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="150 55 150 55" stroke-dashoffset="35"/>
+
+  <!-- 4 Corner/Side Stars -->
+  <g fill="url(#goldGrad)">
+    <polygon points="154,108 158,118 169,118 160,124 163,135 154,128 145,135 148,124 139,118 150,118"/>
+    <polygon points="358,108 362,118 373,118 364,124 367,135 358,128 349,135 352,124 343,118 354,118"/>
+    <polygon points="122,250 125,258 134,258 127,263 129,272 122,267 115,272 117,263 110,258 119,258"/>
+    <polygon points="390,250 393,258 402,258 395,263 397,272 390,267 383,272 385,263 378,258 387,258"/>
+    <!-- Center star above ribbon -->
+    <polygon points="256,346 260,356 271,356 262,362 265,373 256,366 247,373 250,362 241,356 252,356"/>
+  </g>
+
+  <!-- Left Laurel Wreath -->
+  <g fill="url(#goldGrad)">
+    <path d="M126,340 Q82,250 122,150" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <ellipse cx="105" cy="175" rx="6" ry="14" transform="rotate(-35 105 175)"/>
+    <ellipse cx="97" cy="200" rx="6" ry="14" transform="rotate(-25 97 200)"/>
+    <ellipse cx="93" cy="226" rx="6" ry="14" transform="rotate(-15 93 226)"/>
+    <ellipse cx="93" cy="252" rx="6" ry="14" transform="rotate(-5 93 252)"/>
+    <ellipse cx="96" cy="278" rx="6" ry="14" transform="rotate(8 96 278)"/>
+    <ellipse cx="104" cy="304" rx="6" ry="14" transform="rotate(20 104 304)"/>
+    <ellipse cx="114" cy="328" rx="6" ry="14" transform="rotate(32 114 328)"/>
+    <ellipse cx="122" cy="160" rx="5" ry="12" transform="rotate(25 122 160)"/>
+    <ellipse cx="115" cy="186" rx="5" ry="12" transform="rotate(35 115 186)"/>
+    <ellipse cx="110" cy="214" rx="5" ry="12" transform="rotate(42 110 214)"/>
+    <ellipse cx="110" cy="242" rx="5" ry="12" transform="rotate(50 110 242)"/>
+    <ellipse cx="114" cy="270" rx="5" ry="12" transform="rotate(58 114 270)"/>
+    <ellipse cx="122" cy="296" rx="5" ry="12" transform="rotate(65 122 296)"/>
+  </g>
+
+  <!-- Right Laurel Wreath -->
+  <g fill="url(#goldGrad)">
+    <path d="M386,340 Q430,250 390,150" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <ellipse cx="407" cy="175" rx="6" ry="14" transform="rotate(35 407 175)"/>
+    <ellipse cx="415" cy="200" rx="6" ry="14" transform="rotate(25 415 200)"/>
+    <ellipse cx="419" cy="226" rx="6" ry="14" transform="rotate(15 419 226)"/>
+    <ellipse cx="419" cy="252" rx="6" ry="14" transform="rotate(5 419 252)"/>
+    <ellipse cx="416" cy="278" rx="6" ry="14" transform="rotate(-8 416 278)"/>
+    <ellipse cx="408" cy="304" rx="6" ry="14" transform="rotate(-20 408 304)"/>
+    <ellipse cx="398" cy="328" rx="6" ry="14" transform="rotate(-32 398 328)"/>
+    <ellipse cx="390" cy="160" rx="5" ry="12" transform="rotate(-25 390 160)"/>
+    <ellipse cx="397" cy="186" rx="5" ry="12" transform="rotate(-35 397 186)"/>
+    <ellipse cx="402" cy="214" rx="5" ry="12" transform="rotate(-42 402 214)"/>
+    <ellipse cx="402" cy="242" rx="5" ry="12" transform="rotate(-50 402 242)"/>
+    <ellipse cx="398" cy="270" rx="5" ry="12" transform="rotate(-58 398 270)"/>
+    <ellipse cx="390" cy="296" rx="5" ry="12" transform="rotate(-65 390 296)"/>
+  </g>
+
+  <!-- Sunburst Rays Top -->
+  <g stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round">
+    <line x1="256" y1="74" x2="256" y2="96"/>
+    <line x1="234" y1="77" x2="240" y2="98"/>
+    <line x1="278" y1="77" x2="272" y2="98"/>
+    <line x1="212" y1="84" x2="224" y2="104"/>
+    <line x1="300" y1="84" x2="288" y2="104"/>
+    <line x1="194" y1="96" x2="210" y2="112"/>
+    <line x1="318" y1="96" x2="302" y2="112"/>
+    <line x1="178" y1="112" x2="198" y2="124"/>
+    <line x1="334" y1="112" x2="314" y2="124"/>
+    <path d="M 205 148 A 52 52 0 0 1 307 148" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+  </g>
+
+  <!-- Graduation Cap -->
+  <g fill="url(#goldGrad)">
+    <polygon points="256,115 294,132 256,149 218,132"/>
+    <path d="M232,141 L232,158 Q256,168 280,158 L280,141 L256,152 Z"/>
+    <line x1="286" y1="136" x2="286" y2="161" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <circle cx="286" cy="163" r="3.5"/>
+  </g>
+
+  <!-- Number 12 & Open Book & Pen Nib -->
+  <g>
+    <!-- "1" -->
+    <text x="155" y="290" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="145" fill="url(#creamGrad)" stroke="url(#goldGrad)" stroke-width="4">1</text>
+    <!-- Pen Nib cutout inside "1" -->
+    <path d="M196,204 L203,222 L201,264 L196,274 L191,264 L189,222 Z" fill="#0b1b3d"/>
+    <circle cx="196" cy="236" r="2.5" fill="url(#goldGrad)"/>
+    <line x1="196" y1="204" x2="196" y2="233" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+    <!-- "2" -->
+    <text x="218" y="290" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="145" fill="url(#creamGrad)" stroke="url(#goldGrad)" stroke-width="4">2</text>
+
+    <!-- "th" superscript -->
+    <text x="296" y="208" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="42" fill="url(#creamGrad)">th</text>
+
+    <!-- Open Book at base of 2 -->
+    <g transform="translate(238, 240)">
+      <path d="M8,46 Q32,38 56,48 Q80,38 104,46 L112,50 Q80,43 56,53 Q32,43 0,50 Z" fill="url(#goldGrad)"/>
+      <path d="M12,44 L18,16 Q37,10 56,24 Q75,10 94,16 L100,44 Q78,36 56,46 Q34,36 12,44 Z" fill="url(#creamGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+      <line x1="56" y1="24" x2="56" y2="47" stroke="url(#goldGrad)" stroke-width="3"/>
+      <path d="M22,25 Q37,21 50,30 M20,33 Q36,29 50,37 M90,25 Q75,21 62,30 M92,33 Q76,29 62,37" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- CLASS 12 -->
+  <text x="256" y="338" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="800" font-size="38" letter-spacing="2" fill="url(#creamGrad)">CLASS 12</text>
+
+  <!-- Decorative curves next to star -->
+  <path d="M196,356 Q218,364 236,360 M276,360 Q294,364 316,356" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+
+  <!-- Curved Bottom Ribbon -->
+  <g>
+    <!-- Ribbon Tails -->
+    <polygon points="118,354 146,365 138,390 108,378 122,368" fill="#b88424"/>
+    <polygon points="394,354 366,365 374,390 404,378 390,368" fill="#b88424"/>
+    <!-- Ribbon Body -->
+    <path d="M 134 358 Q 256 416 378 358 L 372 390 Q 256 446 140 390 Z" fill="url(#goldGrad)" stroke="#0b1b3d" stroke-width="2"/>
+    <text font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18.5" letter-spacing="1.5" fill="#0b1b3d">
+      <textPath href="#ribbonArc" startOffset="50%" text-anchor="middle" dy="14">BOARD EXCELLENCE</textPath>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Student or Master Admin user profile, wallet balance, bookmarks, and unlocked items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "className": { "type": "string" },
+        "walletBalance": { "type": "number" },
+        "purchasedNotes": { "type": "array", "items": { "type": "string" } },
+        "purchasedBooks": { "type": "array", "items": { "type": "string" } },
+        "enrolledCourses": { "type": "array", "items": { "type": "string" } },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "walletBalance"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional home banner managed by Master Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "linkUrl": { "type": "string" },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "title", "imageUrl", "active"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Free or paid Class 12 study note PDF.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "category": { "type": "string", "enum": ["free", "paid"] },
+        "price": { "type": "number" },
+        "thumbnailUrl": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "title", "subject", "category"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Book or reference guide in the library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "subject": { "type": "string" },
+        "category": { "type": "string" },
+        "priceType": { "type": "string", "enum": ["free", "paid"] },
+        "price": { "type": "number" },
+        "coverUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "author", "subject", "priceType"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Video course with lessons.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "instructor": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title", "instructor", "price"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Class test / MCQ mock exam.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "totalMarks": { "type": "number" }
+      },
+      "required": ["id", "title", "subject"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Q&A question bank entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "subject": { "type": "string" },
+        "year": { "type": "string" }
+      },
+      "required": ["id", "question", "answer", "subject"]
+    },
+    "PYQPaper": {
+      "title": "PYQPaper",
+      "description": "Previous year or model question paper.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "year": { "type": "string" },
+        "pdfUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "subject", "year"]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Scheduled or live class session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "teacher": { "type": "string" },
+        "dateTime": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["live", "upcoming", "recorded"] }
+      },
+      "required": ["id", "subject", "topic", "status"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Study flip flashcard.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" }
+      },
+      "required": ["id", "subject", "front", "back"]
+    },
+    "FormulaItem": {
+      "title": "FormulaItem",
+      "description": "Subject formula sheet card.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "formula": { "type": "string" },
+        "explanation": { "type": "string" }
+      },
+      "required": ["id", "subject", "title", "formula"]
+    },
+    "DoubtPost": {
+      "title": "DoubtPost",
+      "description": "Community student doubt post and replies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "subject": { "type": "string" },
+        "questionText": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "subject", "questionText"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "App push alert / announcement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "title", "content"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Wallet top-up or purchase transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "purpose": { "type": "string" },
+        "type": { "type": "string", "enum": ["credit", "debit"] },
+        "status": { "type": "string", "enum": ["Success", "Pending", "Rejected"] },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "userId", "amount", "type", "status"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Student helpdesk support ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Resolved"] },
+        "adminReply": { "type": "string" }
+      },
+      "required": ["id", "userId", "subject", "message", "status"]
+    },
+    "AdminSession": {
+      "title": "AdminSession",
+      "description": "Active Master Admin device session record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "device": { "type": "string" },
+        "email": { "type": "string" },
+        "loginAt": { "type": "string" }
+      },
+      "required": ["id", "device", "email", "loginAt"]
+    },
+    "AdSettings": {
+      "title": "AdSettings",
+      "description": "Google AdSense & Google AdMob monetization IDs configured by Master Admin.",
+      "type": "object",
+      "properties": {
+        "publisherId": { "type": "string" },
+        "bannerSlotId": { "type": "string" },
+        "inFeedSlotId": { "type": "string" },
+        "admobAppId": { "type": "string" },
+        "adsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["publisherId", "adsEnabled"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "Student & admin account profiles" },
+    "/banners/{bannerId}": { "schema": "Banner", "description": "Home banners" },
+    "/notes/{noteId}": { "schema": "Note", "description": "Free & paid study notes" },
+    "/books/{bookId}": { "schema": "Book", "description": "Books & guides" },
+    "/courses/{courseId}": { "schema": "Course", "description": "Video courses" },
+    "/quizzes/{quizId}": { "schema": "Quiz", "description": "Class tests & quizzes" },
+    "/questionBank/{questionId}": { "schema": "QuestionBankItem", "description": "Question bank items" },
+    "/pyqPapers/{pyqId}": { "schema": "PYQPaper", "description": "Previous year & model papers" },
+    "/liveClasses/{classId}": { "schema": "LiveClass", "description": "Live classes schedule" },
+    "/flashcards/{cardId}": { "schema": "Flashcard", "description": "Revision flashcards" },
+    "/formulas/{formulaId}": { "schema": "FormulaItem", "description": "Formula sheet items" },
+    "/doubts/{doubtId}": { "schema": "DoubtPost", "description": "Doubt corner threads" },
+    "/announcements/{annId}": { "schema": "Announcement", "description": "Announcements & notifications" },
+    "/transactions/{txId}": { "schema": "Transaction", "description": "Wallet & purchase ledger" },
+    "/supportTickets/{ticketId}": { "schema": "SupportTicket", "description": "Student support tickets" },
+    "/adminSessions/{sessionId}": { "schema": "AdminSession", "description": "Active admin sessions" },
+    "/settings/{settingId}": { "schema": "AdSettings", "description": "App global settings including paymentQR, examCountdown, and adSettings" }
+  }
+}

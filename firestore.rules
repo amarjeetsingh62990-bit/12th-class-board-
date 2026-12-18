@@ -1,0 +1,152 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Master Admin has unrestricted Read, Write, Edit, Approve, Reject & Delete permissions
+    // across every collection and document in the database.
+    // Note: Direct email/password login is allowed without requiring Google popup / email_verified.
+    function isMasterAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.email == 'amarjeetsingh62990@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isNotBlocked(userId) {
+      return !exists(/databases/$(database)/documents/users/$(userId)) ||
+             get(/databases/$(database)/documents/users/$(userId)).data.blocked != true;
+    }
+
+    // ===============================================================
+    // Global Master Admin Superuser Rule
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if isMasterAdmin();
+    }
+
+    // Connection check doc
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // Admin registry collection (Master Admin only)
+    match /admins/{adminId} {
+      allow read, write: if isMasterAdmin();
+    }
+
+    // Active Admin Sessions (Master Admin only)
+    match /adminSessions/{sessionId} {
+      allow read, write: if isMasterAdmin();
+    }
+
+    // Users collection: students can read/create/update their own profile and activeSessionId without escalating to admin
+    match /users/{userId} {
+      allow read: if isMasterAdmin() || isOwner(userId) || (
+        isAuthenticated() && resource.data.email == request.auth.token.email
+      );
+      allow create: if isMasterAdmin() || (
+        isAuthenticated() &&
+        request.resource.data.role == 'student' &&
+        request.resource.data.blocked != true
+      );
+      allow update: if isMasterAdmin() || (
+        (isOwner(userId) || (isAuthenticated() && resource.data.email == request.auth.token.email)) &&
+        isNotBlocked(userId) &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.blocked == resource.data.blocked
+      );
+      allow delete: if isMasterAdmin();
+    }
+
+    // Public / Authenticated Student Read-Only Study Content (Managed exclusively by Master Admin)
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /notes/{noteId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /books/{bookId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /questionBank/{questionId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /pyqPapers/{pyqId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /liveClasses/{classId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /flashcards/{cardId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /formulas/{formulaId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /announcements/{annId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    // Doubt Corner: students can read, post doubts, and add replies; Master Admin can edit/delete anything
+    match /doubts/{doubtId} {
+      allow read: if true;
+      allow create, update: if isMasterAdmin() || isAuthenticated();
+      allow delete: if isMasterAdmin();
+    }
+
+    // Transactions & Payment Proofs: students can view/create their own, Master Admin can approve/reject/edit/delete
+    match /transactions/{txId} {
+      allow read: if isMasterAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isMasterAdmin() || (isAuthenticated() && request.resource.data.userId == request.auth.uid);
+      allow update, delete: if isMasterAdmin();
+    }
+
+    // Support Tickets: students can view/create their own, Master Admin can reply/resolve/delete
+    match /supportTickets/{ticketId} {
+      allow read: if isMasterAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isMasterAdmin() || (isAuthenticated() && request.resource.data.userId == request.auth.uid);
+      allow update, delete: if isMasterAdmin();
+    }
+  }
+}

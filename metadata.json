@@ -1,0 +1,6 @@
+{
+  "name": "Class 12 Board Excellence",
+  "description": "Class 12 Board Excellence - Complete Educational & Study App with Notes, Books Library, Live Classes, Quizzes, AI Tutor, and Full Master Admin Panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

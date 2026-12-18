@@ -1,0 +1,51 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isMasterAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.email == 'amarjeetsingh62990@gmail.com';
+    }
+
+    // Master Admin has full read, write, update, and delete control over all Storage paths
+    match /{allPaths=**} {
+      allow read, write: if isMasterAdmin();
+    }
+
+    // Public/Student read access to study materials (banners, notes, books, pyqs)
+    match /banners/{fileName} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /notes/{subFolder}/{fileName} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /books/{subFolder}/{fileName} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    match /pyq/{fileName} {
+      allow read: if true;
+      allow write: if isMasterAdmin();
+    }
+
+    // Logged-in students can upload doubt images or payment proofs under their own folder
+    match /doubts/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isMasterAdmin() || (isAuthenticated() && request.auth.uid == userId);
+    }
+
+    match /payment_proofs/{userId}/{fileName} {
+      allow read: if isMasterAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow write: if isMasterAdmin() || (isAuthenticated() && request.auth.uid == userId);
+    }
+  }
+}
